@@ -1,0 +1,418 @@
+
+*** Running vivado
+    with args -log gan_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source gan_top.tcl
+
+
+
+****** Vivado v2025.2 (64-bit)
+  **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+  **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+  **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+  **** Start of session at: Fri Jan 30 17:03:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source gan_top.tcl -notrace
+create_project: Time (s): cpu = 00:00:32 ; elapsed = 00:00:30 . Memory (MB): peak = 641.711 ; gain = 255.719
+Command: read_checkpoint -auto_incremental -incremental C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.srcs/utils_1/imports/synth_1/gan_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.srcs/utils_1/imports/synth_1/gan_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top gan_top -part xc7a35tcpg236-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a35t'
+INFO: [Device 21-403] Loading part xc7a35tcpg236-1
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 31584
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:20 ; elapsed = 00:00:27 . Memory (MB): peak = 1371.828 ; gain = 541.176
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'gan_top' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/gan_top.v:7]
+INFO: [Synth 8-6157] synthesizing module 'generator' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:7]
+INFO: [Synth 8-6157] synthesizing module 'sigmoid_lut' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/sigmoid_lut.v:7]
+INFO: [Synth 8-226] default block is never used [C:/Users/LENOVO/Documents/ganlsi/src/rtl/sigmoid_lut.v:24]
+INFO: [Synth 8-6155] done synthesizing module 'sigmoid_lut' (0#1) [C:/Users/LENOVO/Documents/ganlsi/src/rtl/sigmoid_lut.v:7]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:165]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:206]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:252]
+INFO: [Synth 8-6155] done synthesizing module 'generator' (0#1) [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:7]
+INFO: [Synth 8-6157] synthesizing module 'discriminator' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/discriminator.v:7]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/LENOVO/Documents/ganlsi/src/rtl/discriminator.v:139]
+INFO: [Synth 8-155] case statement is not full and has no default [C:/Users/LENOVO/Documents/ganlsi/src/rtl/discriminator.v:212]
+INFO: [Synth 8-6155] done synthesizing module 'discriminator' (0#1) [C:/Users/LENOVO/Documents/ganlsi/src/rtl/discriminator.v:7]
+INFO: [Synth 8-226] default block is never used [C:/Users/LENOVO/Documents/ganlsi/src/rtl/gan_top.v:287]
+INFO: [Synth 8-226] default block is never used [C:/Users/LENOVO/Documents/ganlsi/src/rtl/gan_top.v:313]
+INFO: [Synth 8-6155] done synthesizing module 'gan_top' (0#1) [C:/Users/LENOVO/Documents/ganlsi/src/rtl/gan_top.v:7]
+WARNING: [Synth 8-3917] design gan_top has port uart_tx driven by constant 1
+WARNING: [Synth 8-7129] Port uart_rx in module gan_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:25 ; elapsed = 00:00:33 . Memory (MB): peak = 1502.457 ; gain = 671.805
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1502.457 ; gain = 671.805
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1502.457 ; gain = 671.805
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 1502.457 ; gain = 0.000
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]
+WARNING: [Vivado 12-584] No ports matched 'btn_reset'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:16]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:16]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'btn_mode'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:17]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:17]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_r[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:62]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:62]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_r[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:63]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:63]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_r[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:64]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:64]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_r[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:65]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:65]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_g[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:66]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:66]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_g[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:67]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:67]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_g[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:68]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:68]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_g[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:69]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:69]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_b[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:70]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:70]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_b[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:71]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:71]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_b[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:72]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:72]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_b[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:73]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:73]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_hsync'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:74]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:74]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+WARNING: [Vivado 12-584] No ports matched 'vga_vsync'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:75]
+CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:75]
+Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
+Finished Parsing XDC File [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/gan_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/gan_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1566.715 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.072 . Memory (MB): peak = 1566.715 ; gain = 0.000
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a35tcpg236-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'generator'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'discriminator'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'gan_top'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+          LAYER2_COMPUTE |                              001 |                              001
+         LAYER2_ACTIVATE |                              010 |                              010
+          LAYER3_COMPUTE |                              011 |                              011
+         LAYER3_ACTIVATE |                              100 |                              100
+             OUTPUT_DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'generator'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                              000 |                              000
+          LAYER2_COMPUTE |                              001 |                              001
+         LAYER2_ACTIVATE |                              010 |                              010
+          LAYER3_COMPUTE |                              011 |                              011
+         LAYER3_ACTIVATE |                              100 |                              100
+             OUTPUT_DONE |                              101 |                              101
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'discriminator'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                    IDLE |                             0000 |                             0000
+            TRAIN_D_REAL |                             0001 |                             0001
+             WAIT_D_REAL |                             0010 |                             0010
+             TRAIN_G_FWD |                             0011 |                             0011
+              WAIT_G_FWD |                             0100 |                             0100
+            TRAIN_D_FAKE |                             0101 |                             0101
+             WAIT_D_FAKE |                             0110 |                             0110
+          UPDATE_WEIGHTS |                             0111 |                             0111
+                GENERATE |                             1000 |                             1000
+           WAIT_GENERATE |                             1001 |                             1001
+                    DONE |                             1010 |                             1010
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'gan_top'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:55 ; elapsed = 00:01:11 . Memory (MB): peak = 1566.715 ; gain = 736.062
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   32 Bit       Adders := 17    
+	   2 Input   17 Bit       Adders := 1     
+	   2 Input   16 Bit       Adders := 1     
+	   2 Input   12 Bit       Adders := 2     
+	   2 Input    4 Bit       Adders := 3     
++---XORs : 
+	   4 Input      1 Bit         XORs := 1     
++---Registers : 
+	               32 Bit    Registers := 16    
+	               16 Bit    Registers := 47    
+	                4 Bit    Registers := 4     
+	                1 Bit    Registers := 8     
++---Muxes : 
+	   2 Input   32 Bit        Muxes := 6     
+	   4 Input   32 Bit        Muxes := 10    
+	   6 Input   32 Bit        Muxes := 16    
+	  10 Input   32 Bit        Muxes := 2     
+	   2 Input   16 Bit        Muxes := 10    
+	  11 Input   16 Bit        Muxes := 10    
+	   2 Input    4 Bit        Muxes := 6     
+	   6 Input    4 Bit        Muxes := 3     
+	  11 Input    4 Bit        Muxes := 1     
+	   4 Input    4 Bit        Muxes := 2     
+	   6 Input    3 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 13    
+	  11 Input    1 Bit        Muxes := 17    
+	   4 Input    1 Bit        Muxes := 2     
+	   6 Input    1 Bit        Muxes := 29    
+	  10 Input    1 Bit        Muxes := 2     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 90 (col length:60)
+BRAMs: 100 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Report: Generating DSP acc_h21, operation Mode is: A*(B:0x3ffc6).
+DSP Report: operator acc_h21 is absorbed into DSP acc_h21.
+DSP Report: Generating DSP acc_h21, operation Mode is: (0 or C)+(A*(B:0x3ffdf) or 0).
+DSP Report: operator acc_h21 is absorbed into DSP acc_h21.
+DSP Report: Generating DSP acc_h11, operation Mode is: (C or 0)+(0 or A*(B:0x2f)).
+DSP Report: operator acc_h11 is absorbed into DSP acc_h11.
+DSP Report: Generating DSP acc_h01, operation Mode is: A*(B:0xe).
+DSP Report: operator acc_h01 is absorbed into DSP acc_h01.
+DSP Report: Generating DSP acc_h01, operation Mode is: (0 or C)+(A*(B:0x16) or 0).
+DSP Report: operator acc_h01 is absorbed into DSP acc_h01.
+DSP Report: Generating DSP acc_o11, operation Mode is: A*(B:0x1a).
+DSP Report: operator acc_o11 is absorbed into DSP acc_o11.
+DSP Report: Generating DSP acc_o21, operation Mode is: A*(B:0x13).
+DSP Report: operator acc_o21 is absorbed into DSP acc_o21.
+DSP Report: Generating DSP acc_o21, operation Mode is: A*(B:0x26).
+DSP Report: operator acc_o21 is absorbed into DSP acc_o21.
+DSP Report: Generating DSP acc_o21, operation Mode is: A*(B:0x5c).
+DSP Report: operator acc_o21 is absorbed into DSP acc_o21.
+DSP Report: Generating DSP acc_o31, operation Mode is: A*(B:0x24).
+DSP Report: operator acc_o31 is absorbed into DSP acc_o31.
+DSP Report: Generating DSP acc_o31, operation Mode is: A*(B:0x47).
+DSP Report: operator acc_o31 is absorbed into DSP acc_o31.
+DSP Report: Generating DSP acc_o41, operation Mode is: A*(B:0x3ffdd).
+DSP Report: operator acc_o41 is absorbed into DSP acc_o41.
+DSP Report: Generating DSP acc_o51, operation Mode is: A*(B:0x3ffec).
+DSP Report: operator acc_o51 is absorbed into DSP acc_o51.
+DSP Report: Generating DSP acc_o51, operation Mode is: A*(B:0x11).
+DSP Report: operator acc_o51 is absorbed into DSP acc_o51.
+DSP Report: Generating DSP acc_o51, operation Mode is: A*(B:0x4e).
+DSP Report: operator acc_o51 is absorbed into DSP acc_o51.
+DSP Report: Generating DSP acc_o61, operation Mode is: A*(B:0x17).
+DSP Report: operator acc_o61 is absorbed into DSP acc_o61.
+DSP Report: Generating DSP acc_o61, operation Mode is: A*(B:0x3ffe1).
+DSP Report: operator acc_o61 is absorbed into DSP acc_o61.
+DSP Report: Generating DSP acc_o61, operation Mode is: A*(B:0x13).
+DSP Report: operator acc_o61 is absorbed into DSP acc_o61.
+DSP Report: Generating DSP acc_o71, operation Mode is: A*(B:0x3ffe3).
+DSP Report: operator acc_o71 is absorbed into DSP acc_o71.
+DSP Report: Generating DSP acc_o71, operation Mode is: A*(B:0x12).
+DSP Report: operator acc_o71 is absorbed into DSP acc_o71.
+DSP Report: Generating DSP acc_o81, operation Mode is: A*(B:0x3ffe5).
+DSP Report: operator acc_o81 is absorbed into DSP acc_o81.
+DSP Report: Generating DSP acc_o81, operation Mode is: A*(B:0x2a).
+DSP Report: operator acc_o81 is absorbed into DSP acc_o81.
+DSP Report: Generating DSP acc_o81, operation Mode is: A*(B:0x12).
+DSP Report: operator acc_o81 is absorbed into DSP acc_o81.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x25).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x23).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x3ffea).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x3ffea).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x3ffe3).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x3ffec).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc21, operation Mode is: A*(B:0x1d).
+DSP Report: operator acc21 is absorbed into DSP acc21.
+DSP Report: Generating DSP acc11, operation Mode is: A*(B:0x3ffb5).
+DSP Report: operator acc11 is absorbed into DSP acc11.
+DSP Report: Generating DSP acc11, operation Mode is: A*(B:0x3ffed).
+DSP Report: operator acc11 is absorbed into DSP acc11.
+DSP Report: Generating DSP acc01, operation Mode is: A*(B:0x1c).
+DSP Report: operator acc01 is absorbed into DSP acc01.
+DSP Report: Generating DSP acc11, operation Mode is: A*(B:0x3ffe1).
+DSP Report: operator acc11 is absorbed into DSP acc11.
+DSP Report: Generating DSP acc11, operation Mode is: A*(B:0x27).
+DSP Report: operator acc11 is absorbed into DSP acc11.
+DSP Report: Generating DSP acc01, operation Mode is: A*(B:0x3ffeb).
+DSP Report: operator acc01 is absorbed into DSP acc01.
+DSP Report: Generating DSP acc01, operation Mode is: A*(B:0x3ffd4).
+DSP Report: operator acc01 is absorbed into DSP acc01.
+DSP Report: Generating DSP acc31, operation Mode is: A*(B:0x3ffe4).
+DSP Report: operator acc31 is absorbed into DSP acc31.
+WARNING: [Synth 8-3917] design gan_top has port uart_tx driven by constant 1
+WARNING: [Synth 8-7129] Port uart_rx in module gan_top is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:24 ; elapsed = 00:01:46 . Memory (MB): peak = 1632.750 ; gain = 802.098
+---------------------------------------------------------------------------------
+ Sort Area is  acc11_29 : 0 0 : 417 417 : Used 1 time 0
+ Sort Area is  acc_o21_c : 0 0 : 417 417 : Used 1 time 0
+ Sort Area is  acc_o31_10 : 0 0 : 417 417 : Used 1 time 0
+ Sort Area is  acc_o51_13 : 0 0 : 417 417 : Used 1 time 0
+ Sort Area is  acc_h21_2 : 0 0 : 404 404 : Used 1 time 0
+ Sort Area is  acc01_27 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc01_2b : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc11_26 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc11_28 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc21_1e : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc21_1f : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc21_20 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc21_21 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc21_22 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc31_2c : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_h01_8 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o11_a : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o21_f : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o51_14 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o51_15 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o61_16 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o61_17 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o61_18 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o71_19 : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o71_1a : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o81_1b : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_o81_1d : 0 0 : 271 271 : Used 1 time 0
+ Sort Area is  acc_h11_4 : 0 0 : 260 260 : Used 1 time 0
+ Sort Area is  acc01_2a : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc11_25 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc21_23 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc21_24 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_h21_0 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_o21_e : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_o31_11 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_o41_12 : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_o81_1c : 0 0 : 213 213 : Used 1 time 0
+ Sort Area is  acc_h01_6 : 0 0 : 154 154 : Used 1 time 0
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++--------------+-------------------+---------------+----------------+
+|Module Name   | RTL Object        | Depth x Width | Implemented As | 
++--------------+-------------------+---------------+----------------+
+|sigmoid_lut   | lut_out           | 256x9         | LUT            | 
+|sigmoid_lut   | lut_out           | 256x9         | LUT            | 
+|discriminator | u_sigmoid/lut_out | 256x9         | LUT            | 
++--------------+-------------------+---------------+----------------+
+
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------+-------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping                   | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+-------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|generator     | A*(B:0x3ffc6)                 | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | (0 or C)+(A*(B:0x3ffdf) or 0) | 16     | 7      | 24     | -      | 23     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|generator     | (C or 0)+(0 or A*(B:0x2f))    | 16     | 7      | 22     | -      | 23     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0xe)                     | 16     | 5      | -      | -      | 21     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | (0 or C)+(A*(B:0x16) or 0)    | 16     | 6      | 22     | -      | 22     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x1a)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x13)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x26)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x5c)                    | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x24)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x47)                    | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x3ffdd)                 | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x3ffec)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x11)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x4e)                    | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x17)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x3ffe1)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x13)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x3ffe3)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x12)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x3ffe5)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x2a)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*(B:0x12)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x25)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x23)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffea)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffea)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffe3)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffec)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x1d)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffb5)                 | 16     | 8      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffed)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x1c)                    | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffe1)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x27)                    | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffeb)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffd4)                 | 16     | 7      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*(B:0x3ffe4)                 | 16     | 6      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++--------------+-------------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------

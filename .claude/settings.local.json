@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python gan_golden_model.py)",
+      "Bash(vivado -mode batch -source build.tcl)"
+    ]
+  }
+}
