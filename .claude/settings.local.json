@@ -2,7 +2,19 @@
   "permissions": {
     "allow": [
       "Bash(python gan_golden_model.py)",
-      "Bash(vivado -mode batch -source build.tcl)"
+      "Bash(vivado -mode batch -source build.tcl)",
+      "Bash(python fpga_verification.py)",
+      "Bash(pip install numpy)",
+      "Bash(\"C:\\\\Users\\\\LENOVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" fpga_verification.py)",
+      "Bash(\"C:\\\\Users\\\\LENOVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" gan_golden_model.py)",
+      "Bash(\"C:\\\\Users\\\\LENOVO\\\\AppData\\\\Local\\\\Programs\\\\Python\\\\Python313\\\\python.exe\" gan_presentation_demo.py)",
+      "Bash(/c/Users/LENOVO/AppData/Local/Programs/Python/Python313/python.exe --version:*)",
+      "Bash(/c/Users/LENOVO/AppData/Local/Programs/Python/Python313/python.exe:*)",
+      "Bash(ls:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(\"C:/Users/LENOVO/AppData/Local/Programs/Python/Python313/python.exe\" \"C:/Users/LENOVO/Documents/ganlsi/src/python/generate_figures.py\")",
+      "Bash(python3:*)"
     ]
   }
 }

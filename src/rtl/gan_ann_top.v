@@ -14,15 +14,13 @@
 // - Button controls for training/generation
 //==============================================================================
 
-module gan_top (
+module gan_ann_top (
     input  wire        clk,           // 100 MHz system clock
     input  wire        rst_n,         // Active-low reset
 
     // Control buttons
     input  wire        btn_train,     // Start training (BTNU)
     input  wire        btn_generate,  // Generate image (BTNL)
-    input  wire        btn_reset,     // Reset weights (BTNR)
-    input  wire        btn_mode,      // Toggle mode (BTND)
 
     // UART interface
     input  wire        uart_rx,
@@ -33,14 +31,7 @@ module gan_top (
 
     // 7-segment display
     output reg  [6:0]  seg,
-    output reg  [3:0]  an,
-
-    // Optional: VGA output for visualization
-    output wire        vga_hsync,
-    output wire        vga_vsync,
-    output wire [3:0]  vga_r,
-    output wire [3:0]  vga_g,
-    output wire [3:0]  vga_b
+    output reg  [3:0]  an
 );
 
     //--------------------------------------------------------------------------
@@ -150,24 +141,20 @@ module gan_top (
     //--------------------------------------------------------------------------
     reg [2:0] btn_train_sync;
     reg [2:0] btn_gen_sync;
-    reg [2:0] btn_reset_sync;
-    wire train_trigger, gen_trigger, reset_trigger;
+    wire train_trigger, gen_trigger;
 
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             btn_train_sync <= 3'b0;
             btn_gen_sync <= 3'b0;
-            btn_reset_sync <= 3'b0;
         end else begin
             btn_train_sync <= {btn_train_sync[1:0], btn_train};
             btn_gen_sync <= {btn_gen_sync[1:0], btn_generate};
-            btn_reset_sync <= {btn_reset_sync[1:0], btn_reset};
         end
     end
 
     assign train_trigger = btn_train_sync[1] & ~btn_train_sync[2];
     assign gen_trigger = btn_gen_sync[1] & ~btn_gen_sync[2];
-    assign reset_trigger = btn_reset_sync[1] & ~btn_reset_sync[2];
 
     //--------------------------------------------------------------------------
     // GAN Controller Instance
@@ -287,11 +274,7 @@ module gan_top (
 
             case (state)
                 IDLE: begin
-                    if (reset_trigger) begin
-                        wm_reset_weights <= 1'b1;
-                        epoch_count <= 16'd0;
-                        training_complete <= 1'b0;
-                    end else if (train_trigger && !training_complete) begin
+                    if (train_trigger && !training_complete) begin
                         state <= TRAIN_START;
                         epoch_count <= 16'd0;
                     end else if (gen_trigger) begin
@@ -462,16 +445,6 @@ module gan_top (
             default: seg = 7'b1111111;
         endcase
     end
-
-    //--------------------------------------------------------------------------
-    // VGA Output (optional - simple visualization)
-    //--------------------------------------------------------------------------
-    // Tie off for now - can be implemented for visual display of 3x3 image
-    assign vga_hsync = 1'b1;
-    assign vga_vsync = 1'b1;
-    assign vga_r = 4'b0000;
-    assign vga_g = 4'b0000;
-    assign vga_b = 4'b0000;
 
     //--------------------------------------------------------------------------
     // Hidden Layer Value Assignment (placeholder - from controller internal)

@@ -1,0 +1,4 @@
+Running: xsim.dir/audio_gan_tb_behav/xsimk.exe -simmode gui -wdb audio_gan_tb_behav.wdb -simrunnum 0 -socket 49648
+Design successfully loaded
+Design Loading Memory Usage: 7920 KB (Peak: 7920 KB)
+Design Loading CPU Usage: 77 ms

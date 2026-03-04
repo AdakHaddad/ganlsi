@@ -1,0 +1,26 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Sat Feb 28 21:11:49 2026
+# Process ID         : 1672
+# Current directory  : C:/Users/LENOVO/Documents/ganlsi/src/scripts
+# Command line       : vivado.exe -mode batch -source D:\Users\LENOVO\Documents\ganlsi\src\scripts\setup_audio_gan.tcl
+# Log file           : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado.log
+# Journal file       : C:/Users/LENOVO/Documents/ganlsi/src/scripts\vivado.jou
+# Running On         : DESKTOP-HTVV1N1
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 4
+# Host memory        : 25601 MB
+# Swap memory        : 10485 MB
+# Total Virtual      : 36087 MB
+# Available Virtual  : 18017 MB
+#-----------------------------------------------------------
+source {D:\Users\LENOVO\Documents\ganlsi\src\scripts\setup_audio_gan.tcl}
+couldn't read file "D:\Users\LENOVO\Documents\ganlsi\src\scripts\setup_audio_gan.tcl": no such file or directory
+INFO: [Common 17-206] Exiting Vivado at Sat Feb 28 21:12:06 2026...

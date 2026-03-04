@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Thu Mar  5 01:25:58 2026
+# Process ID         : 19856
+# Current directory  : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project_audio/audio_gan_fpga.runs/synth_1
+# Command line       : vivado.exe -log audio_gan_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source audio_gan_top.tcl
+# Log file           : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project_audio/audio_gan_fpga.runs/synth_1/audio_gan_top.vds
+# Journal file       : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project_audio/audio_gan_fpga.runs/synth_1\vivado.jou
+# Running On         : DESKTOP-HTVV1N1
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 19045
+# Processor Detail   : Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 2
+# CPU Logical cores  : 4
+# Host memory        : 25601 MB
+# Swap memory        : 10485 MB
+# Total Virtual      : 36087 MB
+# Available Virtual  : 18212 MB
+#-----------------------------------------------------------
+source audio_gan_top.tcl -notrace
