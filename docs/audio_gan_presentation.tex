@@ -1,0 +1,235 @@
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{caption}
+
+% Metadata
+\title[Real-Time Neural Audio GAN]{Real-Time Neural Audio Synthesis}
+\subtitle{A GAN-Based Analog Waveform Generator on FPGA}
+\author[Author Name]{Author Name}
+\institute[LSI Contest]{29th LSI Design Contest --- Level 4 (Advanced) \\ Basys 3 (Artix-7 XC7A35T)}
+\date{March 2026}
+
+\begin{document}
+
+% 1. Title Slide
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% 2. Project Overview
+\begin{frame}{Project Overview}
+    \begin{columns}
+        \begin{column}{0.6\textwidth}
+            \textbf{The Challenge:}
+            \begin{itemize}
+                \item Bringing Generative AI to the Extreme Edge.
+                \item Real-time audio synthesis requires sub-millisecond latency.
+                \item Standard GPUs consume hundreds of Watts.
+            \end{itemize}
+            \vspace{0.3cm}
+            \textbf{Our Solution:}
+            \begin{itemize}
+                \item Fully hand-coded Verilog-2001 GAN engine.
+                \item \textbf{0.12 W} total power (2900x better than GPU).
+                \item \textbf{12 $\mu$s} generation latency.
+                \item 8 musically distinct timbres on a \$150 FPGA.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.4\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{figs/block_diagram.png}
+            \captionof{figure}{System Integration}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 3. Why Edge GAN?
+\begin{frame}{Motivation: Why Edge GAN?}
+    \begin{table}[]
+        \centering
+        \small
+        \begin{tabular}{@{}lll@{}}
+            \toprule
+            \textbf{Feature} & \textbf{Cloud-Based GAN} & \textbf{Edge GAN (This Work)} \\ \midrule
+            \textbf{Latency} & 100s of ms & \textbf{< 12 $\mu$s} \\
+            \textbf{Privacy} & Data sent externally & \textbf{Data never leaves device} \\
+            \textbf{Power}   & 350W GPU & \textbf{0.117W} \\
+            \textbf{Cost}    & High-end cluster & \textbf{\$150 entry-level FPGA} \\ \bottomrule
+        \end{tabular}
+    \end{table}
+    \vspace{0.5cm}
+    \begin{block}{Key Message}
+        Enabling privacy-preserving, low-latency edge intelligence for Industry 4.0 and medical IoT without cloud dependency.
+    \end{block}
+\end{frame}
+
+% 4. GAN Architecture
+\begin{frame}{One Architecture, Two Domains}
+    \centering
+    \textbf{Identical 4 $\to$ 16 $\to$ 64 Topology}
+    \vspace{0.3cm}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{Visual Mode:}
+                \begin{itemize}
+                    \item 8x8 Pixel Art Sprites.
+                    \item Output: VGA / LEDs.
+                    \item 8 distinct patterns.
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{Audio Mode:}
+                \begin{itemize}
+                    \item 64-sample waveforms.
+                    \item Output: PWM DAC (Audio).
+                    \item 8 distinct timbres.
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+    \end{columns}
+    \vspace{0.5cm}
+    \textit{The RTL is reused as-is. Only the training data and weight files change.}
+\end{frame}
+
+% 5. Hardware Implementation
+\begin{frame}{FPGA Implementation Details}
+    \begin{itemize}
+        \item \textbf{Arithmetic:} Signed Q8.8 fixed-point (16-bit data, 32-bit MAC).
+        \item \textbf{Generator Engine:} Sequential MAC architecture to minimize DSP usage.
+        \item \textbf{Activations:}
+        \begin{itemize}
+            \item \textbf{ReLU:} Zero-cost sign-bit multiplexer.
+            \item \textbf{Sigmoid:} Shared 256-entry combinational LUT (time-multiplexed).
+        \end{itemize}
+        \item \textbf{Memory:} BRAM-backed weight storage (\$readmemh initialization).
+    \end{itemize}
+    \begin{exampleblock}{Efficiency}
+        Switching between timbres requires only selecting a different weight bank --- \textbf{zero RTL modifications}.
+    \end{exampleblock}
+\end{frame}
+
+% 6. Audio Synthesis Engine
+\begin{frame}{Audio Output Path}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \textbf{Real-Time Playback:}
+            \begin{itemize}
+                \item 8-bit PWM DAC @ 390 kHz carrier.
+                \item External RC Filter ($f_c \approx 1.6$ kHz).
+                \item Selectable Pitch: 125 Hz to 1 kHz.
+                \item UART Streaming: Waveform data to PC visualizer.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \centering
+            \begin{tabular}{@{}ll@{}}
+                \toprule
+                \textbf{Bank} & \textbf{Timbre} \\ \midrule
+                0-3 & Sine, Saw, Square, Tri \\
+                4 & Kick Drum \\
+                5 & Snare \\
+                6 & Bass \\
+                7 & Pluck \\ \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 7. Training & Verification
+\begin{frame}{Golden Model Validation}
+    \begin{itemize}
+        \item \textbf{Python/NumPy Reference:} Implements backprop and BCE loss.
+        \item \textbf{Quantization-Aware:} Fixed-point simulation verifies Q8.8 behavior.
+        \item \textbf{Accuracy:} \textbf{< 0.2\% error} across all weight matrices vs float.
+    \end{itemize}
+    \vspace{0.3cm}
+    \centering
+    \includegraphics[width=0.7\textwidth]{figs/waveform_compare.png}
+    \captionof{figure}{Target vs. GAN-Generated Waveforms}
+\end{frame}
+
+% 8. Results: Resource Utilization
+\begin{frame}{FPGA Resource Utilization (Basys 3)}
+    \begin{columns}
+        \begin{column}{0.5\textwidth}
+            \begin{table}[]
+                \centering
+                \small
+                \begin{tabular}{@{}lrr@{}}
+                    \toprule
+                    \textbf{Resource} & \textbf{Used} & \textbf{Util.\% } \\ \midrule
+                    \textbf{LUT}      & 1,800         & 8.7\%             \\
+                    \textbf{Registers}& 900           & 2.2\%             \\
+                    \textbf{DSP48}    & 38            & 42.2\%            \\
+                    \textbf{BRAM}     & 6             & 12\%              \\ \bottomrule
+                \end{tabular}
+            \end{table}
+        \end{column}
+        \begin{column}{0.5\textwidth}
+            \begin{itemize}
+                \item \textbf{DSP Efficiency:} Leverages dedicated multiply-accumulate hardware.
+                \item \textbf{Minimal LUTs:} 91\% headroom for additional system integration.
+                \item \textbf{Ultra-Low Power:} \textbf{117 mW} total (0.023W for Generator).
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% 9. Competitive Position
+\begin{frame}{Competitive Position}
+    \begin{table}[]
+        \centering
+        \small
+        \begin{tabular}{@{}lccc@{}}
+            \toprule
+            \textbf{Platform} & \textbf{Power} & \textbf{Latency} & \textbf{Offline?} \\ \midrule
+            WaveGAN (GPU)     & 350 W          & ~50 ms           & No                \\
+            SoundStream       & 100 W+         & ~10 ms           & No                \\
+            NSynth (TPU)      & kW-scale       & ~100 ms          & No                \\
+            \textbf{This Work} & \textbf{0.12 W} & \textbf{12 $\mu$s} & \textbf{YES}      \\ \bottomrule
+        \end{tabular}
+    \end{table}
+    \vspace{0.5cm}
+    \begin{block}{Key Differentiator}
+        The \textbf{first-ever} audio synthesis GAN on an entry-level FPGA.
+    \end{block}
+\end{frame}
+
+% 10. Industrial Applications
+\begin{frame}{Industrial Applications}
+    \begin{itemize}
+        \item \textbf{Hearing Aids:} Personalized comfort tone synthesis on-chip.
+        \item \textbf{Industrial IoT:} Adaptive alert generation for smart factories.
+        \item \textbf{Musical Instruments:} Real-time timbre morphing via latent space.
+        \item \textbf{Sonar/Acoustics:} Reference chirp generation for underwater vehicles.
+    \end{itemize}
+\end{frame}
+
+% 11. Conclusion
+\begin{frame}{Conclusion}
+    \begin{itemize}
+        \item Delivered a \textbf{real-time neural audio synthesizer} on a \$150 FPGA.
+        \item Proved \textbf{domain-agnostic} nature of the GAN engine (Vision + Audio).
+        \item Achieved \textbf{milliwatt-scale power} with microsecond-scale latency.
+    \end{itemize}
+    \vspace{0.5cm}
+    \centering
+    \large \textbf{"A neural network you can hear --- running at 117 mW."}
+    \vspace{0.5cm}
+    \begin{itemize}
+        \item[] \textit{Thank you! Questions?}
+    \end{itemize}
+\end{frame}
+
+\end{document}

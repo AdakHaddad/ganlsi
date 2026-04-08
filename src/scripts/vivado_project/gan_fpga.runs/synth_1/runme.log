@@ -8,12 +8,12 @@
   **** SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
   **** IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
   **** SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-  **** Start of session at: Fri Jan 30 17:03:27 2026
+  **** Start of session at: Fri Jan 30 17:30:03 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source gan_top.tcl -notrace
-create_project: Time (s): cpu = 00:00:32 ; elapsed = 00:00:30 . Memory (MB): peak = 641.711 ; gain = 255.719
+create_project: Time (s): cpu = 00:00:34 ; elapsed = 00:00:30 . Memory (MB): peak = 642.488 ; gain = 255.582
 Command: read_checkpoint -auto_incremental -incremental C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.srcs/utils_1/imports/synth_1/gan_top.dcp
 INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.srcs/utils_1/imports/synth_1/gan_top.dcp for incremental synthesis
 INFO: [Vivado 12-7989] Please ensure there are no constraint changes
@@ -26,9 +26,9 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 31584
+INFO: [Synth 8-7075] Helper process launched with PID 9044
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:20 ; elapsed = 00:00:27 . Memory (MB): peak = 1371.828 ; gain = 541.176
+Starting RTL Elaboration : Time (s): cpu = 00:00:20 ; elapsed = 00:00:28 . Memory (MB): peak = 1374.738 ; gain = 543.012
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'gan_top' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/gan_top.v:7]
 INFO: [Synth 8-6157] synthesizing module 'generator' [C:/Users/LENOVO/Documents/ganlsi/src/rtl/generator.v:7]
@@ -49,98 +49,50 @@ INFO: [Synth 8-6155] done synthesizing module 'gan_top' (0#1) [C:/Users/LENOVO/D
 WARNING: [Synth 8-3917] design gan_top has port uart_tx driven by constant 1
 WARNING: [Synth 8-7129] Port uart_rx in module gan_top is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:25 ; elapsed = 00:00:33 . Memory (MB): peak = 1502.457 ; gain = 671.805
+Finished RTL Elaboration : Time (s): cpu = 00:00:29 ; elapsed = 00:00:48 . Memory (MB): peak = 1503.621 ; gain = 671.895
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1502.457 ; gain = 671.805
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:30 ; elapsed = 00:00:48 . Memory (MB): peak = 1503.621 ; gain = 671.895
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:25 ; elapsed = 00:00:34 . Memory (MB): peak = 1502.457 ; gain = 671.805
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:30 ; elapsed = 00:00:48 . Memory (MB): peak = 1503.621 ; gain = 671.895
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.105 . Memory (MB): peak = 1502.457 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.218 . Memory (MB): peak = 1503.621 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Parsing XDC File [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]
-WARNING: [Vivado 12-584] No ports matched 'btn_reset'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:16]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:16]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'btn_mode'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:17]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:17]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_r[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:62]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:62]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_r[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:63]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:63]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_r[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:64]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:64]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_r[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:65]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:65]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_g[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:66]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:66]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_g[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:67]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:67]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_g[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:68]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:68]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_g[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:69]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:69]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_b[0]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:70]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:70]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_b[1]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:71]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:71]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_b[2]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:72]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:72]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_b[3]'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:73]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:73]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_hsync'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:74]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:74]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'vga_vsync'. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:75]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc:75]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
 Finished Parsing XDC File [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/LENOVO/Documents/ganlsi/src/constraints/basys3.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/gan_top_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/gan_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1566.715 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1570.848 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.072 . Memory (MB): peak = 1566.715 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.183 . Memory (MB): peak = 1570.848 ; gain = 0.000
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+Finished Constraint Validation : Time (s): cpu = 00:00:58 ; elapsed = 00:01:23 . Memory (MB): peak = 1570.848 ; gain = 739.121
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a35tcpg236-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:58 ; elapsed = 00:01:23 . Memory (MB): peak = 1570.848 ; gain = 739.121
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:52 ; elapsed = 00:01:05 . Memory (MB): peak = 1566.715 ; gain = 736.062
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:58 ; elapsed = 00:01:23 . Memory (MB): peak = 1570.848 ; gain = 739.121
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'generator'
 INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'discriminator'
@@ -184,7 +136,7 @@ INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'sequential' in module 'gan_top'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:55 ; elapsed = 00:01:11 . Memory (MB): peak = 1566.715 ; gain = 736.062
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:01:01 ; elapsed = 00:01:26 . Memory (MB): peak = 1570.848 ; gain = 739.121
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -314,7 +266,7 @@ DSP Report: operator acc31 is absorbed into DSP acc31.
 WARNING: [Synth 8-3917] design gan_top has port uart_tx driven by constant 1
 WARNING: [Synth 8-7129] Port uart_rx in module gan_top is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:24 ; elapsed = 00:01:46 . Memory (MB): peak = 1632.750 ; gain = 802.098
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:34 ; elapsed = 00:02:09 . Memory (MB): peak = 1629.973 ; gain = 798.246
 ---------------------------------------------------------------------------------
  Sort Area is  acc11_29 : 0 0 : 417 417 : Used 1 time 0
  Sort Area is  acc_o21_c : 0 0 : 417 417 : Used 1 time 0
@@ -416,3 +368,169 @@ Note: The table above is a preliminary report that shows the DSPs inferred at th
 ---------------------------------------------------------------------------------
 Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 ---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:59 ; elapsed = 00:02:38 . Memory (MB): peak = 1755.957 ; gain = 924.230
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:02:10 ; elapsed = 00:02:50 . Memory (MB): peak = 1876.902 ; gain = 1045.176
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:02:16 ; elapsed = 00:02:56 . Memory (MB): peak = 1876.902 ; gain = 1045.176
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:02:34 ; elapsed = 00:03:19 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:02:34 ; elapsed = 00:03:19 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:02:37 ; elapsed = 00:03:23 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:02:37 ; elapsed = 00:03:23 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:02:37 ; elapsed = 00:03:23 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:02:37 ; elapsed = 00:03:23 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+DSP Final Report (the ' indicates corresponding REG is set)
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|discriminator | A*B         | 9      | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 9      | 18     | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|discriminator | A*B         | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | Dynamic     | -      | -      | -      | -      | 24     | -    | -    | -    | -    | -     | 0    | 0    | 
+|generator     | Dynamic     | -      | -      | -      | -      | 24     | -    | -    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 4      | -      | -      | 21     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | Dynamic     | -      | -      | -      | -      | 23     | -    | -    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 7      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 7      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 7      | -      | -      | 24     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 18     | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 6      | -      | -      | 23     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|generator     | A*B         | 30     | 5      | -      | -      | 22     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++--------------+-------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG    |     1|
+|2     |CARRY4  |   201|
+|3     |DSP48E1 |    38|
+|5     |LUT1    |    70|
+|6     |LUT2    |   994|
+|7     |LUT3    |    36|
+|8     |LUT4    |    99|
+|9     |LUT5    |   137|
+|10    |LUT6    |   506|
+|11    |MUXF7   |     4|
+|12    |FDCE    |   834|
+|13    |FDPE    |     8|
+|14    |FDRE    |    17|
+|15    |IBUF    |     4|
+|16    |OBUF    |    28|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:02:37 ; elapsed = 00:03:23 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:02:00 ; elapsed = 00:03:14 . Memory (MB): peak = 2049.734 ; gain = 1150.781
+Synthesis Optimization Complete : Time (s): cpu = 00:02:38 ; elapsed = 00:03:24 . Memory (MB): peak = 2049.734 ; gain = 1218.008
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.134 . Memory (MB): peak = 2058.969 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 243 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2062.598 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 3d7ea93f
+INFO: [Common 17-83] Releasing license: Synthesis
+43 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:02:55 ; elapsed = 00:03:51 . Memory (MB): peak = 2062.598 ; gain = 1414.324
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.032 . Memory (MB): peak = 2062.598 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.runs/synth_1/gan_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file gan_top_utilization_synth.rpt -pb gan_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Jan 30 17:34:46 2026...

@@ -24,8 +24,6 @@ module gan_ann_tb;
     // Button inputs
     reg btn_train;
     reg btn_generate;
-    reg btn_reset;
-    reg btn_mode;
 
     // UART
     reg uart_rx;
@@ -37,10 +35,6 @@ module gan_ann_tb;
     // 7-segment
     wire [6:0] seg;
     wire [3:0] an;
-
-    // VGA
-    wire vga_hsync, vga_vsync;
-    wire [3:0] vga_r, vga_g, vga_b;
 
     //--------------------------------------------------------------------------
     // Clock Generation
@@ -58,18 +52,11 @@ module gan_ann_tb;
         .rst_n(rst_n),
         .btn_train(btn_train),
         .btn_generate(btn_generate),
-        .btn_reset(btn_reset),
-        .btn_mode(btn_mode),
         .uart_rx(uart_rx),
         .uart_tx(uart_tx),
         .led(led),
         .seg(seg),
-        .an(an),
-        .vga_hsync(vga_hsync),
-        .vga_vsync(vga_vsync),
-        .vga_r(vga_r),
-        .vga_g(vga_g),
-        .vga_b(vga_b)
+        .an(an)
     );
 
     //--------------------------------------------------------------------------
@@ -80,8 +67,6 @@ module gan_ann_tb;
         rst_n = 0;
         btn_train = 0;
         btn_generate = 0;
-        btn_reset = 0;
-        btn_mode = 0;
         uart_rx = 1;  // UART idle
 
         $display("==================================================");
@@ -95,21 +80,7 @@ module gan_ann_tb;
         #(CLK_PERIOD * 10);
 
         $display("");
-        $display("--- Test 1: Reset Weights ---");
-        // Press reset button
-        @(posedge clk);
-        btn_reset = 1;
-        #(CLK_PERIOD * 5);
-        btn_reset = 0;
-        #(CLK_PERIOD * 10);
-        $display("Weights reset complete");
-        $display("LED Status: %b", led);
-
-        //----------------------------------------------------------------------
-        // Test 2: Single Training Iteration
-        //----------------------------------------------------------------------
-        $display("");
-        $display("--- Test 2: Single Training Iteration ---");
+        $display("--- Test 1: Single Training Iteration ---");
 
         // Press train button
         @(posedge clk);
@@ -131,10 +102,10 @@ module gan_ann_tb;
         $display("Controller busy: %b", led[10]);
 
         //----------------------------------------------------------------------
-        // Test 3: Generate Image
+        // Test 2: Generate Image
         //----------------------------------------------------------------------
         $display("");
-        $display("--- Test 3: Generate Image ---");
+        $display("--- Test 2: Generate Image ---");
 
         // Press generate button
         @(posedge clk);
@@ -154,10 +125,10 @@ module gan_ann_tb;
         $display("LED Status: %b", led);
 
         //----------------------------------------------------------------------
-        // Test 4: Multiple Training Epochs
+        // Test 3: Multiple Training Epochs
         //----------------------------------------------------------------------
         $display("");
-        $display("--- Test 4: Multiple Training Epochs (10) ---");
+        $display("--- Test 3: Multiple Training Epochs (10) ---");
 
         repeat(10) begin
             @(posedge clk);
@@ -177,10 +148,10 @@ module gan_ann_tb;
         $display("Final epoch count: %d", led[7:0]);
 
         //----------------------------------------------------------------------
-        // Test 5: Generate After Training
+        // Test 4: Generate After Training
         //----------------------------------------------------------------------
         $display("");
-        $display("--- Test 5: Generate After Training ---");
+        $display("--- Test 4: Generate After Training ---");
 
         @(posedge clk);
         btn_generate = 1;

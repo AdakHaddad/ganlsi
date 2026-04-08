@@ -3,8 +3,8 @@
 # SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
 # IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
 # SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
-# Start of session at: Fri Jan 30 17:03:27 2026
-# Process ID         : 20440
+# Start of session at: Fri Jan 30 17:30:03 2026
+# Process ID         : 20224
 # Current directory  : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.runs/synth_1
 # Command line       : vivado.exe -log gan_top.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source gan_top.tcl
 # Log file           : C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project/gan_fpga.runs/synth_1/gan_top.vds
@@ -17,8 +17,8 @@
 # CPU Physical cores : 2
 # CPU Logical cores  : 4
 # Host memory        : 25601 MB
-# Swap memory        : 11022 MB
-# Total Virtual      : 36623 MB
-# Available Virtual  : 6071 MB
+# Swap memory        : 10485 MB
+# Total Virtual      : 36087 MB
+# Available Virtual  : 6632 MB
 #-----------------------------------------------------------
 source gan_top.tcl -notrace

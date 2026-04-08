@@ -1,0 +1,11 @@
+0.7
+2020.2
+Nov 14 2025
+19:37:27
+C:/Users/LENOVO/Documents/ganlsi/src/rtl/audio_gan_top.v,1772640480,verilog,,C:/Users/LENOVO/Documents/ganlsi/src/rtl/audio_waveform_generator.v,,audio_gan_top,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/rtl/audio_waveform_generator.v,1772291999,verilog,,C:/Users/LENOVO/Documents/ganlsi/src/rtl/pwm_dac.v,,audio_waveform_generator,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/rtl/pwm_dac.v,1772192157,verilog,,C:/Users/LENOVO/Documents/ganlsi/src/rtl/sigmoid_lut.v,,pwm_dac,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/rtl/sigmoid_lut.v,1769755086,verilog,,C:/Users/LENOVO/Documents/ganlsi/src/rtl/uart.v,,relu;sigmoid_lut,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/rtl/uart.v,1769755234,verilog,,C:/Users/LENOVO/Documents/ganlsi/src/tb/audio_gan_tb.v,,uart_rx;uart_tx,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/scripts/vivado_project_audio/audio_gan_fpga.sim/sim_1/behav/xsim/glbl.v,1756381829,verilog,,,,glbl,,,,,,,,
+C:/Users/LENOVO/Documents/ganlsi/src/tb/audio_gan_tb.v,1772286204,verilog,,,,audio_gan_tb,,,D:/Vivado/2025.2/Vivado/data/rsb/busdef,,,,,

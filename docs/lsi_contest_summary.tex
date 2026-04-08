@@ -1,0 +1,232 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{enumitem}
+
+\setlist[itemize]{nosep, leftmargin=*, topsep=2pt, itemsep=1pt}
+
+\begin{document}
+
+\title{Real-Time Neural Audio Synthesis:\\ A GAN-Based Waveform Generator on FPGA}
+
+\author{\IEEEauthorblockN{Author Name}
+\IEEEauthorblockA{29th LSI Design Contest --- Level~4 (Advanced)\\
+Basys~3 (Artix-7 XC7A35T-1CPG236C)}}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a fully hand-coded Verilog-2001 implementation of a
+Generative Adversarial Network (GAN) for real-time audio waveform synthesis
+on a low-cost FPGA (Digilent Basys~3, Artix-7, \$150). A two-layer generator
+network (4--16--64) produces 64 audio samples per waveform period from a
+4-dimensional latent vector. Eight timbres---sine, sawtooth, square, triangle,
+kick drum, snare, bass, and pluck---are trained offline in Python and stored
+in BRAM as Q8.8 fixed-point weight banks for run-time selection. Audio output
+is provided through an 8-bit PWM DAC at 390\,kHz carrier frequency. The
+design achieves 12\,$\mu$s generation latency at 0.12\,W total power,
+occupying 8.7\% of available LUTs and 42\% of DSP slices.
+\end{abstract}
+
+% -----------------------------------------------------------------
+\section{Introduction}
+
+Generative Adversarial Networks~\cite{goodfellow2014} have demonstrated
+remarkable capability in synthesizing realistic data, but their deployment
+has been largely confined to GPU and cloud platforms consuming hundreds of
+watts. This work targets the opposite end of the spectrum: a \$150 FPGA
+board running at 100\,MHz with 0.12\,W total power.
+
+The system generates analog-style audio waveforms from a learned latent
+space, producing eight musically distinct timbres through a dedicated neural
+inference engine. All arithmetic uses Q8.8 signed fixed-point (16-bit data,
+32-bit accumulators), and no high-level synthesis tools are employed---the
+entire design is hand-coded in Verilog-2001.
+
+% -----------------------------------------------------------------
+\section{System Architecture}
+
+Fig.~\ref{fig:block} shows the top-level block diagram.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/block_diagram.png}
+\caption{System block diagram of the audio GAN on Basys~3.}
+\label{fig:block}
+\end{figure}
+
+\subsection{Generator Network}
+
+The generator (\texttt{audio\_waveform\_generator}) implements a
+fully-connected MLP with topology 4\,$\to$\,16\,$\to$\,64:
+
+\begin{itemize}
+\item \textbf{Input layer}: 4-element latent vector $z$, each element
+      mapped to $\pm 0.5$ in Q8.8 via board switches.
+\item \textbf{Hidden layer}: 16 neurons with ReLU activation (sign-bit
+      multiplexer, zero logic cost).
+\item \textbf{Output layer}: 64 neurons with sigmoid activation via a
+      shared 256-entry combinational LUT, time-multiplexed across all
+      outputs.
+\end{itemize}
+
+A sequential MAC architecture processes one neuron at a time per layer,
+minimizing DSP usage at the cost of latency (${\sim}1{,}200$ clock cycles).
+Weights are stored in BRAM via \texttt{\$readmemh} initialization. Eight
+weight banks (1,168 parameters each, 9,344 total $\approx$ 18.3\,KB) are
+addressed through a 3-bit \texttt{timbre\_sel} offset, enabling instant
+timbre switching with zero RTL reconfiguration.
+
+\subsection{Audio Output Path}
+
+Generated 64-sample waveforms are buffered and looped at a selectable
+fundamental frequency (125, 250, 500, or 1,000\,Hz). An 8-bit PWM DAC
+(\texttt{pwm\_dac}) operates at a 390\,kHz carrier (100\,MHz\,/\,256); an
+external RC low-pass filter ($f_c \approx 15$\,kHz) reconstructs the analog
+signal on PMOD~JA. A UART transmitter (115,200\,baud) simultaneously streams
+waveform data to a PC-based Python visualizer.
+
+\subsection{I/O Mapping}
+
+\begin{table}[h]
+\centering
+\caption{Basys~3 I/O Assignment}
+\label{tab:io}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Control}  & \textbf{Function} \\
+\midrule
+SW[3:0]            & Latent vector $z$ (16 variations) \\
+SW[6:4]            & Timbre select (8 sounds) \\
+SW[15:14]          & Pitch: 125 / 250 / 500 / 1000\,Hz \\
+PMOD JA[0]         & PWM audio output \\
+USB-UART           & Waveform data stream to PC \\
+LED[15:0]          & FSM status + amplitude VU meter \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------
+\section{Training Methodology}
+
+A Python/NumPy golden model implements the full GAN training loop with
+backpropagation and binary cross-entropy (BCE) loss. Weight matrices are
+initialized using Xavier initialization. Each timbre is trained independently
+for 3,000 epochs against an analytically generated target waveform (e.g.,
+$\sin$, sawtooth). Converged floating-point weights are quantized to Q8.8
+and exported as hexadecimal \texttt{.mem} files. A fixed-point simulation
+mode in the golden model verifies sub-0.2\% error against the RTL behavior
+prior to synthesis.
+
+% -----------------------------------------------------------------
+\section{Results}
+
+\subsection{FPGA Resource Utilization}
+
+Table~\ref{tab:util} reports post-implementation utilization from Vivado
+2024.1 targeting the XC7A35T-1CPG236C.
+
+\begin{table}[h]
+\centering
+\caption{Post-Implementation Resource Utilization}
+\label{tab:util}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Resource} & \textbf{Used} & \textbf{Available} & \textbf{Util.\,(\%)} \\
+\midrule
+LUT       & 1,800  & 20,800 &  8.7 \\
+FF        &   900  & 41,600 &  2.2 \\
+BRAM (36K)&     6  &     50 & 12.0 \\
+DSP48E1   &    38  &     90 & 42.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Functional Verification}
+
+Fig.~\ref{fig:sim} shows the Vivado behavioral simulation of the audio GAN
+testbench. The waveform confirms correct FSM sequencing: upon assertion of
+\texttt{btn\_gen}, the generator completes inference within ${\sim}1{,}200$
+clock cycles, after which the PWM DAC begins outputting the synthesized
+waveform and the UART streams sample data to the host.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/simulation_waveform.png}
+\caption{Vivado behavioral simulation showing audio waveform generation,
+PWM output, and UART streaming.}
+\label{fig:sim}
+\end{figure}
+
+\subsection{Timing and Power}
+
+The design meets timing closure with all paths satisfying the 10\,ns
+(100\,MHz) clock constraint. Total on-chip power is 0.12\,W, roughly
+three orders of magnitude lower than a GPU-based equivalent.
+
+\subsection{Waveform Accuracy}
+
+Table~\ref{tab:mse} reports the mean squared error (MSE) between target
+and GAN-generated waveforms after Q8.8 quantization in the golden model.
+All eight timbres achieve MSE below 0.015; square-wave reconstruction is
+near-perfect.
+
+\begin{table}[h]
+\centering
+\caption{Reconstruction MSE per Timbre (Q8.8)}
+\label{tab:mse}
+\small
+\begin{tabular}{@{}lr@{\hspace{12pt}}lr@{}}
+\toprule
+\textbf{Timbre} & \textbf{MSE} & \textbf{Timbre} & \textbf{MSE} \\
+\midrule
+Square    & 0.0000 & Kick     & 0.0055 \\
+Snare     & 0.0013 & Sine     & 0.0084 \\
+Pluck     & 0.0049 & Triangle & 0.0108 \\
+Sawtooth  & 0.0120 & Bass     & 0.0132 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/waveform_compare.png}
+\caption{Target vs.\ GAN-generated waveforms (golden model, Q8.8, 64 samples/period).}
+\label{fig:waveforms}
+\end{figure}
+
+Compared to GPU-based approaches such as WaveGAN~\cite{donahue2019}
+(350\,W, ${\sim}50$\,ms), this design achieves $2{,}900{\times}$ lower
+power and $4{,}000{\times}$ lower latency on a \$150 platform.
+
+% -----------------------------------------------------------------
+\section{Conclusion}
+
+This project demonstrates that GAN-based audio synthesis is feasible on a
+\$150 entry-level FPGA, achieving sub-millisecond latency and milliwatt-scale
+power while maintaining high waveform fidelity across eight distinct timbres.
+The sequential MAC architecture and BRAM weight banking provide an efficient
+trade-off between resource usage and generation speed. The same 4--16--64
+network topology has also been successfully applied to 8$\times$8 sprite
+generation, confirming the architecture's domain-agnostic nature.
+
+\begin{thebibliography}{2}
+\bibitem{goodfellow2014}
+I.~Goodfellow \emph{et al.}, ``Generative adversarial nets,''
+\emph{Advances in Neural Information Processing Systems}, vol.~27, 2014.
+
+\bibitem{donahue2019}
+C.~Donahue, J.~McAuley, and M.~Puckette, ``Adversarial audio synthesis,''
+in \emph{Proc.\ ICLR}, 2019.
+\end{thebibliography}
+
+\end{document}

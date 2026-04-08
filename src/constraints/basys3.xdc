@@ -1,75 +1,60 @@
-## Basys 3 Constraints File for GAN-ANN Implementation
-## Target: Artix-7 XC7A35T-1CPG236C
-## 29th LSI Design Contest - Level 4
-## Evolution: ANN Accelerator (2024) -> GAN Training (2025)
-
-## Clock signal (100 MHz)
-set_property -dict { PACKAGE_PIN W5   IOSTANDARD LVCMOS33 } [get_ports clk]
+## Clock signal
+set_property PACKAGE_PIN W5 [get_ports clk]
+set_property IOSTANDARD LVCMOS33 [get_ports clk]
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
 
-## Reset button (active low - BTNC)
-set_property -dict { PACKAGE_PIN U18  IOSTANDARD LVCMOS33 } [get_ports rst_n]
+## Reset (Center Button)
+set_property PACKAGE_PIN U18 [get_ports rst]
+set_property IOSTANDARD LVCMOS33 [get_ports rst]
 
-## Buttons
-set_property -dict { PACKAGE_PIN T18  IOSTANDARD LVCMOS33 } [get_ports btn_train]     ; # BTNU - Train
-set_property -dict { PACKAGE_PIN W19  IOSTANDARD LVCMOS33 } [get_ports btn_generate]  ; # BTNL - Generate
-set_property -dict { PACKAGE_PIN T17  IOSTANDARD LVCMOS33 } [get_ports btn_reset]     ; # BTNR - Reset weights
-set_property -dict { PACKAGE_PIN U17  IOSTANDARD LVCMOS33 } [get_ports btn_mode]      ; # BTND - Mode toggle
+## Switches (Input Latent Vector Z)
+## We use SW0 and SW1 to change the input "Noise" to generate different images
+set_property PACKAGE_PIN V17 [get_ports {z_in[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {z_in[0]}]
 
-## LEDs
-set_property -dict { PACKAGE_PIN U16  IOSTANDARD LVCMOS33 } [get_ports {led[0]}]
-set_property -dict { PACKAGE_PIN E19  IOSTANDARD LVCMOS33 } [get_ports {led[1]}]
-set_property -dict { PACKAGE_PIN U19  IOSTANDARD LVCMOS33 } [get_ports {led[2]}]
-set_property -dict { PACKAGE_PIN V19  IOSTANDARD LVCMOS33 } [get_ports {led[3]}]
-set_property -dict { PACKAGE_PIN W18  IOSTANDARD LVCMOS33 } [get_ports {led[4]}]
-set_property -dict { PACKAGE_PIN U15  IOSTANDARD LVCMOS33 } [get_ports {led[5]}]
-set_property -dict { PACKAGE_PIN U14  IOSTANDARD LVCMOS33 } [get_ports {led[6]}]
-set_property -dict { PACKAGE_PIN V14  IOSTANDARD LVCMOS33 } [get_ports {led[7]}]
-set_property -dict { PACKAGE_PIN V13  IOSTANDARD LVCMOS33 } [get_ports {led[8]}]
-set_property -dict { PACKAGE_PIN V3   IOSTANDARD LVCMOS33 } [get_ports {led[9]}]
-set_property -dict { PACKAGE_PIN W3   IOSTANDARD LVCMOS33 } [get_ports {led[10]}]
-set_property -dict { PACKAGE_PIN U3   IOSTANDARD LVCMOS33 } [get_ports {led[11]}]
-set_property -dict { PACKAGE_PIN P3   IOSTANDARD LVCMOS33 } [get_ports {led[12]}]
-set_property -dict { PACKAGE_PIN N3   IOSTANDARD LVCMOS33 } [get_ports {led[13]}]
-set_property -dict { PACKAGE_PIN P1   IOSTANDARD LVCMOS33 } [get_ports {led[14]}]
-set_property -dict { PACKAGE_PIN L1   IOSTANDARD LVCMOS33 } [get_ports {led[15]}]
+set_property PACKAGE_PIN V16 [get_ports {z_in[1]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {z_in[1]}]
 
-## 7-Segment Display
-set_property -dict { PACKAGE_PIN W7   IOSTANDARD LVCMOS33 } [get_ports {seg[0]}]  ; # CA
-set_property -dict { PACKAGE_PIN W6   IOSTANDARD LVCMOS33 } [get_ports {seg[1]}]  ; # CB
-set_property -dict { PACKAGE_PIN U8   IOSTANDARD LVCMOS33 } [get_ports {seg[2]}]  ; # CC
-set_property -dict { PACKAGE_PIN V8   IOSTANDARD LVCMOS33 } [get_ports {seg[3]}]  ; # CD
-set_property -dict { PACKAGE_PIN U5   IOSTANDARD LVCMOS33 } [get_ports {seg[4]}]  ; # CE
-set_property -dict { PACKAGE_PIN V5   IOSTANDARD LVCMOS33 } [get_ports {seg[5]}]  ; # CF
-set_property -dict { PACKAGE_PIN U7   IOSTANDARD LVCMOS33 } [get_ports {seg[6]}]  ; # CG
+## LEDs (Output 3x3 Image)
+## We map the 9 pixels of the GAN output to LED 0 through LED 8
+## Layout: LED 0-2 (Row 1), LED 3-5 (Row 2), LED 6-8 (Row 3)
 
-set_property -dict { PACKAGE_PIN U2   IOSTANDARD LVCMOS33 } [get_ports {an[0]}]
-set_property -dict { PACKAGE_PIN U4   IOSTANDARD LVCMOS33 } [get_ports {an[1]}]
-set_property -dict { PACKAGE_PIN V4   IOSTANDARD LVCMOS33 } [get_ports {an[2]}]
-set_property -dict { PACKAGE_PIN W4   IOSTANDARD LVCMOS33 } [get_ports {an[3]}]
+# Pixel 0 (Bottom Right / Start)
+set_property PACKAGE_PIN U16 [get_ports {pixels[0]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[0]}]
 
-## USB-UART Interface (directly on board)
-set_property -dict { PACKAGE_PIN B18  IOSTANDARD LVCMOS33 } [get_ports uart_rx]
-set_property -dict { PACKAGE_PIN A18  IOSTANDARD LVCMOS33 } [get_ports uart_tx]
+# Pixel 1
+set_property PACKAGE_PIN E19 [get_ports {pixels[1]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[1]}]
+
+# Pixel 2
+set_property PACKAGE_PIN U19 [get_ports {pixels[2]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[2]}]
+
+# Pixel 3
+set_property PACKAGE_PIN V19 [get_ports {pixels[3]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[3]}]
+
+# Pixel 4 (Center Pixel)
+set_property PACKAGE_PIN W18 [get_ports {pixels[4]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[4]}]
+
+# Pixel 5
+set_property PACKAGE_PIN U15 [get_ports {pixels[5]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[5]}]
+
+# Pixel 6
+set_property PACKAGE_PIN U14 [get_ports {pixels[6]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[6]}]
+
+# Pixel 7
+set_property PACKAGE_PIN V14 [get_ports {pixels[7]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[7]}]
+
+# Pixel 8 (Top Left / End)
+set_property PACKAGE_PIN V13 [get_ports {pixels[8]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {pixels[8]}]
 
 ## Configuration options
 set_property CONFIG_VOLTAGE 3.3 [current_design]
 set_property CFGBVS VCCO [current_design]
-set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
-set_property BITSTREAM.CONFIG.CONFIGRATE 33 [current_design]
-
-## VGA Interface (optional visualization)
-set_property -dict { PACKAGE_PIN G19  IOSTANDARD LVCMOS33 } [get_ports vga_r[0]]
-set_property -dict { PACKAGE_PIN H19  IOSTANDARD LVCMOS33 } [get_ports vga_r[1]]
-set_property -dict { PACKAGE_PIN J19  IOSTANDARD LVCMOS33 } [get_ports vga_r[2]]
-set_property -dict { PACKAGE_PIN N19  IOSTANDARD LVCMOS33 } [get_ports vga_r[3]]
-set_property -dict { PACKAGE_PIN J17  IOSTANDARD LVCMOS33 } [get_ports vga_g[0]]
-set_property -dict { PACKAGE_PIN H17  IOSTANDARD LVCMOS33 } [get_ports vga_g[1]]
-set_property -dict { PACKAGE_PIN G17  IOSTANDARD LVCMOS33 } [get_ports vga_g[2]]
-set_property -dict { PACKAGE_PIN D17  IOSTANDARD LVCMOS33 } [get_ports vga_g[3]]
-set_property -dict { PACKAGE_PIN N18  IOSTANDARD LVCMOS33 } [get_ports vga_b[0]]
-set_property -dict { PACKAGE_PIN L18  IOSTANDARD LVCMOS33 } [get_ports vga_b[1]]
-set_property -dict { PACKAGE_PIN K18  IOSTANDARD LVCMOS33 } [get_ports vga_b[2]]
-set_property -dict { PACKAGE_PIN J18  IOSTANDARD LVCMOS33 } [get_ports vga_b[3]]
-set_property -dict { PACKAGE_PIN P19  IOSTANDARD LVCMOS33 } [get_ports vga_hsync]
-set_property -dict { PACKAGE_PIN R19  IOSTANDARD LVCMOS33 } [get_ports vga_vsync]

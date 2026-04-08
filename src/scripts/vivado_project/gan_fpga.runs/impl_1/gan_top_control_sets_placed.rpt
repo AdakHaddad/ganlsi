@@ -1,0 +1,106 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Fri Jan 30 17:38:56 2026
+| Host         : DESKTOP-HTVV1N1 running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file gan_top_control_sets_placed.rpt
+| Design       : gan_top
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |    28 |
+|    Minimum number of control sets                        |    28 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   109 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |    28 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     2 |
+| >= 6 to < 8        |     1 |
+| >= 8 to < 10       |    11 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     2 |
+| >= 14 to < 16      |     0 |
+| >= 16              |    12 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |              17 |            5 |
+| No           | No                    | Yes                    |              30 |           11 |
+| No           | Yes                   | No                     |               0 |            0 |
+| Yes          | No                    | No                     |               0 |            0 |
+| Yes          | No                    | Yes                    |             844 |          255 |
+| Yes          | Yes                   | No                     |               0 |            0 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+-------------------------------------------+-------------------+------------------+----------------+--------------+
+|  Clock Signal  |               Enable Signal               |  Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+-------------------------------------------+-------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | u_discriminator/compute_idx[3]_i_1__0_n_0 | u_generator/rst_n |                3 |              4 |         1.33 |
+|  clk_IBUF_BUFG | u_generator/output_idx[3]_i_1_n_0         | u_generator/rst_n |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | u_generator/compute_idx[3]_i_1_n_0        | u_generator/rst_n |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/E[0]                          | u_generator/rst_n |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | u_discriminator/y[8]_i_1_n_0              | u_generator/rst_n |                5 |              9 |         1.80 |
+|  clk_IBUF_BUFG | u_generator/x0[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x2[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x1[8]_i_1_n_0                 | u_generator/rst_n |                4 |              9 |         2.25 |
+|  clk_IBUF_BUFG | u_generator/x8[8]_i_1_n_0                 | u_generator/rst_n |                2 |              9 |         4.50 |
+|  clk_IBUF_BUFG | u_generator/x7[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x5[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x3[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x4[8]_i_1_n_0                 | u_generator/rst_n |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | u_generator/x6[8]_i_1_n_0                 | u_generator/rst_n |                2 |              9 |         4.50 |
+|  clk_IBUF_BUFG | u_discriminator/z3[15]_i_1_n_0            | u_generator/rst_n |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG | u_generator/sigmoid_in[0]                 | u_generator/rst_n |                6 |             12 |         2.00 |
+|  clk_IBUF_BUFG | epoch_count[15]_i_1_n_0                   | u_generator/rst_n |                4 |             16 |         4.00 |
+|  clk_IBUF_BUFG |                                           |                   |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | u_discriminator/acc3[23]_i_1_n_0          | u_generator/rst_n |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG |                                           | u_generator/rst_n |               11 |             30 |         2.73 |
+|  clk_IBUF_BUFG | u_discriminator/acc0[31]_i_1_n_0          | u_generator/rst_n |               19 |             32 |         1.68 |
+|  clk_IBUF_BUFG | g_start                                   | u_generator/rst_n |               14 |             34 |         2.43 |
+|  clk_IBUF_BUFG | u_discriminator/a2_2[15]_i_1_n_0          | u_generator/rst_n |               10 |             48 |         4.80 |
+|  clk_IBUF_BUFG | u_discriminator/acc2[31]_i_1_n_0          | u_generator/rst_n |               21 |             64 |         3.05 |
+|  clk_IBUF_BUFG | u_generator/ha2_2[15]_i_1_n_0             | u_generator/rst_n |               30 |             79 |         2.63 |
+|  clk_IBUF_BUFG | u_generator/acc_h2[31]_i_1_n_0            | u_generator/rst_n |               28 |             96 |         3.43 |
+|  clk_IBUF_BUFG | d_start                                   | u_generator/rst_n |               30 |             99 |         3.30 |
+|  clk_IBUF_BUFG | u_generator/acc_o0[23]_i_1_n_0            | u_generator/rst_n |               43 |            216 |         5.02 |
++----------------+-------------------------------------------+-------------------+------------------+----------------+--------------+
+
+

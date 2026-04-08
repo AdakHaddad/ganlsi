@@ -1,0 +1,14 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "D:/Vivado/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../../rtl/audio_gan_top.v" \
+"../../../../../../rtl/audio_waveform_generator.v" \
+"../../../../../../rtl/pwm_dac.v" \
+"../../../../../../rtl/sigmoid_lut.v" \
+"../../../../../../rtl/uart.v" \
+"../../../../../../tb/audio_gan_tb.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
